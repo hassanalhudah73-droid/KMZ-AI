@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kmz-ai-test
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /v1/health
+    envVars:
+      - key: KMZ_ACCESS_TOKEN
+        generateValue: true
