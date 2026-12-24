@@ -41,6 +41,8 @@ def create_app(token=None, model_factory=Models):
 
     @app.before_request
     def authenticate():
+        if request.endpoint == "health":
+            return None
         got = request.headers.get("Authorization", "")
         if not hmac.compare_digest(got.encode(), ("Bearer "+token).encode()):
             return jsonify(error="Access denied. Check your private server access code."),401
