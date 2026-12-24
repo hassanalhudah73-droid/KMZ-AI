@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>KMZ AI — Every Movie. Every Language.</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#263750;--muted:#a9b7ca;--accent:#42d6a4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#173b46 0,transparent 35%),var(--bg);color:#f5f8fc;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:850px;margin:auto;padding:28px 18px 60px}.brand{font-weight:800;letter-spacing:.08em;color:var(--accent);font-size:14px}
+header{padding:30px 0 22px}h1{font-size:clamp(34px,7vw,58px);line-height:1.04;margin:14px 0}header p,.muted{color:var(--muted);line-height:1.6}.panel{background:rgba(18,29,48,.94);border:1px solid var(--line);border-radius:20px;padding:22px;margin:18px 0}
+label{display:block;font-weight:650;margin:0 0 9px}select,input[type=file]{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:#0b1424;color:#f5f8fc}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.upload{border:1.5px dashed #46627d;padding:22px;border-radius:15px;text-align:center}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:var(--accent);color:#082019;font-size:16px;font-weight:800;margin-top:18px}
+.note{font-size:13px;color:var(--muted);line-height:1.55}.status{display:none;margin-top:16px;padding:14px;border-radius:12px;background:#192b3b;color:#d8f8ed;line-height:1.5}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:30px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.panel{padding:17px}}
+</style></head>
+<body><main>
+<div class="brand">KMZ AI</div>
+<header><div class="brand">AI VIDEO TRANSLATION</div><h1>Every Movie.<br>Every Language.</h1><p>Discover a new way to bring stories across languages. Start with English-to-Hausa, with more African languages planned.</p></header>
+<section class="panel">
+<h2>Try the KMZ AI demo</h2>
+<p class="muted">Choose a video and a language to preview the planned workflow.</p>
+<div class="upload"><label for="video">Choose an MP4 video</label><input id="video" type="file" accept="video/mp4"><p class="note" id="fileinfo">Your video stays on your device. This demo does not upload it.</p></div>
+<div class="grid" style="margin-top:18px"><div><label for="source">Original language</label><select id="source"><option>English</option></select></div><div><label for="target">Translate into</label><select id="target"><option value="Hausa">Hausa</option><option>Arabic</option><option>French</option><option>Yoruba</option><option>Igbo</option></select></div></div>
+<button id="start">Preview translation workflow</button><div class="status" id="status" role="status"></div>
+</section>
+<section class="panel"><h2>What KMZ AI is being built to do</h2><p>1. Recognize speech in a video.</p><p>2. Translate the spoken words.</p><p>3. Create a voice track in the selected language.</p><p>4. Combine the new voice with the video and provide subtitles.</p><p class="note">This is an early interface preview. AI transcription, translation, voice generation and video export are not connected yet.</p></section>
+<footer>KMZ AI · Built to make stories easier to understand across languages.</footer>
+</main>
+<script>
+const file=document.getElementById('video'),info=document.getElementById('fileinfo'),status=document.getElementById('status');
+file.addEventListener('change',()=>{const f=file.files[0];info.textContent=f?f.name+' · '+(f.size/1024/1024).toFixed(1)+' MB':'Your video stays on your device. This demo does not upload it.';status.style.display='none';});
+document.getElementById('start').addEventListener('click',()=>{const f=file.files[0],lang=document.getElementById('target').value;status.style.display='block';status.textContent=f?'Demo preview: your selected video is ready for the planned English-to-'+lang+' workflow. Actual AI dubbing is not connected yet; no video has been uploaded.':'Choose an MP4 video first. This demo keeps the file on your device.';});
+</script></body></html>
